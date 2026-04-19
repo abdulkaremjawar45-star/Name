@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBE App</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f2f2f2;
+}
+
+/* HEADER */
+header {
+    background: #0a8f3c;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* CARD */
+.card {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #0a8f3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #066d2c;
+}
+
+/* BALANCE */
+.balance {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0a8f3c;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>CBE Mobile</h2>
+</header>
+
+<div class="card">
+    <p>Account Balance</p>
+    <div class="balance" id="balance">1000 ETB</div>
+</div>
+
+<div class="card">
+    <h3>Actions</h3>
+    <button class="btn" onclick="deposit()">Deposit</button>
+    <button class="btn" onclick="withdraw()">Withdraw</button>
+</div>
+
+<script>
+let money = 1000;
+
+function deposit() {
+    money += 100;
+    update();
+    alert("100 ETB deposited");
+}
+
+function withdraw() {
+    money -= 50;
+    update();
+    alert("50 ETB withdrawn");
+}
+
+function update() {
+    document.getElementById("balance").innerHTML = money + " ETB";
+}
+</script>
+
+</body>
+</html>
