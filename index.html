@@ -8,6 +8,51 @@
 <style>
 body {
     font-family: Arial;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* login box */
+.login-box {
+    background: white;
+    padding: 25px;
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    background: #0a8f3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #066d2c;
+}
+
+#error {
+    color: red;
+    margin-top: 10px;
+}
+body {
+    font-family: Arial;
     margin: 0;
     background: #f2f2f2;
 }
@@ -58,6 +103,17 @@ header {
 </head>
 
 <body>
+    
+<div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Seeni</button>
+
+    <p id="error"></p>
+</div>
 
 <header>
     <h2>CBE Mobile</h2>
@@ -75,6 +131,18 @@ header {
 </div>
 
 <script>
+    function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    // demo credentials
+    if (user === "cbe" && pass === "1234") {
+        alert("Welcome 👍 Login success!");
+        window.location.href = "app.html"; // app page
+    } else {
+        document.getElementById("error").innerHTML = "Username ykn Password dogoggora ❌";
+    }
+    }
 let money = 1000;
 
 function deposit() {
